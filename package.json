@@ -1,0 +1,19 @@
+{
+  "name": "tako-panel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tako — lightweight multi-protocol proxy control panel (Railway / VPS)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

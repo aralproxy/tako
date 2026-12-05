@@ -1,0 +1,10 @@
+node_modules
+data
+core-bin
+.git
+.gitignore
+*.log
+.env
+.env.local
+README.md
+docs

@@ -1,0 +1,34 @@
+services:
+  tako:
+    build: .
+    image: tako-panel:latest
+    container_name: tako-panel
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 8080
+      DATA_DIR: /data
+      # edge   -> VLESS/Trojan over WebSocket inside the app (no privileged ports)
+      # native -> also run xray-core + sing-box child processes
+      CORE_MODE: ${CORE_MODE:-edge}
+      CORE_BIN_DIR: /opt/tako-core
+      CORE_CONF_DIR: /data/core
+    ports:
+      - "8080:8080"
+      # Native-mode inbounds (only needed with CORE_MODE=native).
+      - "443:443/tcp"
+      - "8443:8443/tcp"
+      - "8443:8443/udp"
+      - "8444:8444/udp"
+      # WireGuard
+      - "51820:51820/udp"
+    volumes:
+      - tako-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  tako-data:
